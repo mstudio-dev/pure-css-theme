@@ -6,11 +6,31 @@
     margin: 0;
 }
 
+@keyframes hero-image-in {
+    from { opacity: 0; transform: scale(1.03); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes hero-content-in {
+    from { opacity: 0; transform: translateY(calc(-50% + 16px)); }
+    to   { opacity: 1; transform: translateY(-50%); }
+}
+
+@keyframes scroll-hint {
+    0%, 100% { opacity: 0.7; transform: translateX(-50%) translateY(0) rotate(45deg); }
+    50%       { opacity: 1;   transform: translateX(-50%) translateY(8px) rotate(45deg); }
+}
+
 .hero-element {
     position: relative;
     overflow: hidden;
     background-color: var(--dark);
     color: var(--white);
+
+    @media (min-width: 769px) {
+        height: 100vh;
+        &.half { height: 50vh; }
+    }
 }
 
 .hero-image-wrapper {
@@ -20,33 +40,41 @@
     z-index: 1;
     background-color: var(--black); /* Dunkler Untergrund für Tiefe */
     background-attachment: fixed;
-}
 
-.hero-image-wrapper img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
+    & img {
+        width: 100%;
+        height: auto;
+        display: block;
+        animation: hero-image-in 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    }
 
-.hero-image-wrapper::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    /* Dein Blau, aber deutlich transparenter */
-    background-color: rgba(15, 60, 190, 0.35);
-    /* Overlay ist sanfter als Multiply */
-    mix-blend-mode: overlay;
-    z-index: 2;
-}
+    /* Ein ganz feiner dunkler Verlauf von unten sorgt für die Lesbarkeit der Schrift,
+       ohne das ganze Bild blau einzufärben */
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, transparent 70%);
+        z-index: 2;
+    }
 
-/* Ein ganz feiner dunkler Verlauf von unten sorgt für die Lesbarkeit der Schrift,
-   ohne das ganze Bild blau einzufärben */
-.hero-image-wrapper::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, transparent 70%);
-    z-index: 2;
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: rgba(15, 60, 190, 0.35);
+        mix-blend-mode: overlay;
+        z-index: 2;
+    }
+
+    @media (min-width: 769px) {
+        height: 100%;
+
+        & img {
+            height: 100%;
+            object-fit: cover;
+        }
+    }
 }
 
 .hero-content {
@@ -62,17 +90,26 @@
     max-width: var(--container-width);
     margin: 0 auto;
     padding: 0 2rem;
-}
+    animation: hero-content-in 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.25s both;
 
-.hero-content h1 {
-    color: var(--white);
-    font-size: clamp(1.5rem, 4.5vw, 3.5rem);
-    line-height: 1.15;
-    margin-bottom: 0.5rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    & h1 {
+        color: var(--white);
+        font-size: clamp(1.5rem, 4.5vw, 3.5rem);
+        line-height: 1.15;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (max-width: 768px) {
+        padding: 0 1.25rem;
+    }
+
+    @media (min-width: 769px) {
+        top: 66%;
+    }
 }
 
 .hero-subline {
@@ -82,65 +119,10 @@
     margin: 0;
 }
 
-@keyframes hero-image-in {
-    from { opacity: 0; transform: scale(1.03); }
-    to   { opacity: 1; transform: scale(1); }
-}
-
-@keyframes hero-content-in {
-    from { opacity: 0; transform: translateY(calc(-50% + 16px)); }
-    to   { opacity: 1; transform: translateY(-50%); }
-}
-
-.hero-image-wrapper img {
-    animation: hero-image-in 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-}
-
-.hero-content {
-    animation: hero-content-in 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.25s both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .hero-image-wrapper img,
-    .hero-content,
-    .hero-scroll-hint { animation: none; }
-}
-
-@media (max-width: 768px) {
-    .hero-content {
-        padding: 0 1.25rem;
-    }
-}
-
-@media (min-width: 769px) {
-    .hero-element {
-        height: 100vh;
-    }
-
-    .hero-element.half {
-        height: 50vh;
-    }
-
-    .hero-image-wrapper {
-        height: 100%;
-    }
-
-    .hero-image-wrapper img {
-        height: 100%;
-        object-fit: cover;
-    }
-
-    .hero-content {
-        top: 66%;
-    }
-}
-
 .hero-scroll-hint {
     display: none;
-}
 
-@media (min-width: 769px) {
-    .hero-scroll-hint {
+    @media (min-width: 769px) {
         display: block;
         position: absolute;
         bottom: 2rem;
@@ -153,9 +135,10 @@
         cursor: pointer;
         animation: scroll-hint 1.6s ease-in-out infinite;
     }
+}
 
-    @keyframes scroll-hint {
-        0%, 100% { opacity: 0.7; transform: translateX(-50%) translateY(0) rotate(45deg); }
-        50%       { opacity: 1;   transform: translateX(-50%) translateY(8px) rotate(45deg); }
-    }
+@media (prefers-reduced-motion: reduce) {
+    .hero-image-wrapper img,
+    .hero-content,
+    .hero-scroll-hint { animation: none; }
 }

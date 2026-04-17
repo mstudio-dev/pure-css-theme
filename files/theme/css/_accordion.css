@@ -1,72 +1,63 @@
-/* ACCORDION — content_element/accordion.html.twig (handorgel) */
-
 .content-accordion {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     overflow: hidden;
-}
 
-/* HEADER */
-.handorgel__header {
-    margin: 0;
-    border-bottom: 1px solid var(--border);
-}
+    & .handorgel__header {
+        margin: 0;
+        border-bottom: 1px solid var(--border);
 
-.handorgel__header:last-of-type {
-    border-bottom: none;
-}
+        &:last-of-type { border-bottom: none; }
 
-.handorgel__header__button {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding: 1.25rem 1.5rem;
-    background: var(--white);
-    border: none;
-    cursor: pointer;
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--dark);
-    text-align: left;
-    transition: background 0.2s ease, color 0.2s ease;
-}
+        & .handorgel__header__button {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 1.25rem 1.5rem;
+            background: var(--white);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--dark);
+            text-align: left;
+            transition: background 0.2s ease, color 0.2s ease;
 
-/* Chevron-Icon als CSS-Pfeil */
-.handorgel__header__button::after {
-    content: "";
-    flex-shrink: 0;
-    width: 10px;
-    height: 10px;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    transform: rotate(45deg);
-    transition: transform 0.3s ease;
-    margin-left: 1rem;
-}
+            /* Chevron-Icon als CSS-Pfeil */
+            &::after {
+                content: "";
+                flex-shrink: 0;
+                width: 10px;
+                height: 10px;
+                border-right: 2px solid currentColor;
+                border-bottom: 2px solid currentColor;
+                transform: rotate(45deg);
+                transition: transform 0.3s ease;
+                margin-left: 1rem;
+            }
 
-.handorgel__header__button:hover {
-    background: var(--bg);
-    color: var(--primary);
-}
+            &:hover {
+                background: var(--bg);
+                color: var(--primary);
+            }
+        }
 
-/* Geöffneter Zustand */
-.handorgel__header--open .handorgel__header__button {
-    background: var(--primary);
-    color: var(--white);
-}
+        &--open .handorgel__header__button {
+            background: var(--primary);
+            color: var(--white);
 
-.handorgel__header--open .handorgel__header__button::after {
-    transform: rotate(-135deg);
-}
+            &::after { transform: rotate(-135deg); }
+        }
+    }
 
-/* CONTENT (height wird per JS animiert) */
-.handorgel__content {
-    overflow: hidden;
-    transition: height 0.3s ease;
-}
+    & .handorgel__content {
+        overflow: hidden;
+        transition: height 0.3s ease;
 
-.handorgel__content__inner {
-    padding: 2rem 1.5rem;
-    border-top: 3px solid var(--primary);
+        & .handorgel__content__inner {
+            padding: 2rem 1.5rem;
+            border-top: 3px solid var(--primary);
+        }
+    }
 }

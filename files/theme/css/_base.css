@@ -3,23 +3,10 @@
     to   { opacity: 1; }
 }
 
-body {
-    animation: page-fadein 0.5s ease both;
-}
 * { box-sizing: border-box; }
 
-img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-}
-
-figure {
-    margin: 0;
-    padding: 0;
-}
-
 body {
+    animation: page-fadein 0.5s ease both;
     margin: 0;
     padding: 0;
     font-family: 'Inter', -apple-system, sans-serif;
@@ -33,14 +20,25 @@ body {
     min-height: 100vh;
 }
 
-main a {
-    color: var(--primary);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
 }
 
-main a:hover {
-    text-decoration: none;
+figure {
+    margin: 0;
+    padding: 0;
+}
+
+main {
+    a {
+        color: var(--primary);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+
+        &:hover { text-decoration: none; }
+    }
 }
 
 hr {

@@ -1,12 +1,62 @@
-/* BILDERGALERIE — content_element/gallery.html.twig */
+.content-gallery {
+    & ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(var(--gallery-cols, 4), 1fr);
+        gap: 0.75rem;
+    }
 
-.content-gallery ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(var(--gallery-cols, 4), 1fr);
-    gap: 0.75rem;
+    & figure {
+        margin: 0;
+        overflow: hidden;
+        border-radius: var(--radius);
+        background: var(--border);
+
+        & img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            aspect-ratio: 4 / 3;
+            display: block;
+            transition: transform 0.4s ease, opacity 0.3s ease;
+        }
+
+        & a {
+            display: block;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+
+            &::after {
+                content: '+';
+                position: absolute;
+                inset: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2rem;
+                font-weight: 300;
+                color: var(--white);
+                background: var(--overlay-dark);
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+
+            &:hover {
+                &::after { opacity: 1; }
+                & img { transform: scale(1.05); }
+            }
+        }
+    }
+
+    & figcaption {
+        font-size: 0.8rem;
+        color: var(--text-light);
+        padding: 0.4rem 0.25rem 0;
+        line-height: 1.3;
+    }
 }
 
 /* Spaltenanzahl aus BEM-Modifier ableiten */
@@ -21,83 +71,24 @@
 .content-gallery--cols-9  { --gallery-cols: 9; }
 .content-gallery--cols-10 { --gallery-cols: 10; }
 
-/* Bild */
-.content-gallery figure {
-    margin: 0;
-    overflow: hidden;
-    border-radius: var(--radius);
-    background: var(--border);
-}
-
-.content-gallery figure img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    aspect-ratio: 4 / 3;
-    display: block;
-    transition: transform 0.4s ease, opacity 0.3s ease;
-}
-
-.content-gallery figure a {
-    display: block;
-    overflow: hidden;
-    position: relative;
-    cursor: pointer;
-}
-
-.content-gallery figure a::after {
-    content: '+';
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
-    font-weight: 300;
-    color: var(--white);
-    background: var(--overlay-dark);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.content-gallery figure a:hover::after {
-    opacity: 1;
-}
-
-.content-gallery figure a:hover img {
-    transform: scale(1.05);
-}
-
-/* Bildunterschrift */
-.content-gallery figcaption {
-    font-size: 0.8rem;
-    color: var(--text-light);
-    padding: 0.4rem 0.25rem 0;
-    line-height: 1.3;
-}
-
-/* Responsive: Spalten schrittweise reduzieren */
 @media (max-width: 1024px) {
-    .content-gallery--cols-7,
-    .content-gallery--cols-8,
-    .content-gallery--cols-9,
-    .content-gallery--cols-10 { --gallery-cols: 5; }
+    :is(.content-gallery--cols-7,
+        .content-gallery--cols-8,
+        .content-gallery--cols-9,
+        .content-gallery--cols-10) { --gallery-cols: 5; }
 }
 
 @media (max-width: 768px) {
-    .content-gallery--cols-5,
-    .content-gallery--cols-6,
-    .content-gallery--cols-7,
-    .content-gallery--cols-8,
-    .content-gallery--cols-9,
-    .content-gallery--cols-10 { --gallery-cols: 3; }
-
-    .content-gallery--cols-4 { --gallery-cols: 3; }
+    :is(.content-gallery--cols-4,
+        .content-gallery--cols-5,
+        .content-gallery--cols-6,
+        .content-gallery--cols-7,
+        .content-gallery--cols-8,
+        .content-gallery--cols-9,
+        .content-gallery--cols-10) { --gallery-cols: 3; }
 }
 
 @media (max-width: 480px) {
-    .content-gallery ul {
-        --gallery-cols: 2;
-    }
+    .content-gallery ul { --gallery-cols: 2; }
     .content-gallery--cols-1 { --gallery-cols: 1; }
 }
