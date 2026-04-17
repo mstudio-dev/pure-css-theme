@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor">
+  <!-- Umschlag mit fill-rule: Außenform minus Dreieck-Lasche -->
+  <path fill-rule="evenodd" d="
+    M4 14 C4 11 6 10 8 10 L56 10 C58 10 60 11 60 14 L60 50 C60 53 58 54 56 54 L8 54 C6 54 4 53 4 50 Z
+    M32 36 L8 16 L56 16 Z
+  "/>
+  <!-- Linke untere Diagonale -->
+  <polygon points="4,22 4,50 24,36"/>
+  <!-- Rechte untere Diagonale -->
+  <polygon points="60,22 60,50 40,36"/>
+  <!-- Unteres V -->
+  <polygon points="26,38 32,43 38,38 60,54 4,54"/>
+</svg>

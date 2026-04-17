@@ -1,0 +1,22 @@
+
+<section class="hero-element {{ class }}" {{ cssID|raw }}>
+
+    {% if image %}
+        <div class="hero-image-wrapper">
+            {{ contao_figure(image, imageSize) }}
+        </div>
+    {% endif %}
+
+    <a class="hero-scroll-hint" aria-label="Zum Inhalt scrollen"></a>
+
+    <div class="hero-content">
+        {% if headline %}
+            <h1>{{ headline }}</h1>
+        {% endif %}
+        
+        {% if subline %}
+            <p class="hero-subline">{{ subline }}</p>
+        {% endif %}
+    </div>
+
+</section>

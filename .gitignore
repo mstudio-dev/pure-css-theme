@@ -1,0 +1,10 @@
+/assets/
+/bin/
+/contao/
+/patches/
+/public/
+/system/
+/var/
+/vendor/
+/composer.json
+/composer.lock

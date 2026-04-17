@@ -1,0 +1,149 @@
+{# templates/bundles/ContaoCoreBundle/Error/service_unavailable.html.twig #}
+<!DOCTYPE html>
+<html lang="{{ request.locale|default('de') }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wartungsarbeiten - Weber Tiefbau</title>
+    <style>
+        :root {
+            --primary: #0E3BBE;
+            --primary-dark: #0f2f4d;
+            --radius: 16px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: sans-serif;
+            background-color: var(--primary-dark);
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .maintenance-card {
+            background: #ffffff;
+            padding: 4rem 2.5rem;
+            max-width: 600px;
+            width: 90%;
+            border-radius: var(--radius);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            border-top: 8px solid var(--primary);
+        }
+
+        /* LOGO FIX START */
+        .logo-container {
+            display: block;
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto 3rem;
+            height: auto;
+            min-height: 100px; /* Sicherstellen, dass Raum da ist */
+        }
+        
+        .logo-container svg {
+            width: 100% !important;
+            height: auto !important;
+            display: block;
+        }
+
+        /* Wir färben ALLES im SVG (Pfade und Gruppen) */
+        .logo-container svg path,
+        .logo-container svg g {
+            fill: #0E3BBE !important; /* Hartes Blau ohne Variablen-Umweg */
+        }
+        /* LOGO FIX ENDE */
+
+        h1 { font-size: 1.6rem; margin-bottom: 1rem; color: var(--primary-dark); font-weight: 800; }
+        p { margin-bottom: 3rem; color: #64748b; font-size: 1.1rem; }
+
+        .progress-container {
+            width: 100%;
+            background-color: #e2e8f0;
+            border-radius: 50px;
+            height: 16px;
+            margin-bottom: 0.6rem;
+            overflow: hidden;
+        }
+
+        @keyframes progress-fill {
+            from { width: 0%; }
+            to   { width: {{ percent }}%; }
+        }
+
+        @keyframes shimmer {
+            0%   { background-position: -200% center; }
+            100% { background-position:  200% center; }
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 50%, #5b82f0 75%, var(--primary) 100%);
+            background-size: 200% 100%;
+            border-radius: 50px;
+            {% set start = "2026-02-01"|date("U") %}
+            {% set end = "2026-04-09"|date("U") %}
+            {% set now = "now"|date("U") %}
+            {% set percent = ((now - start) / (end - start) * 100)|round(0, 'floor') %}
+            {% if percent > 100 %}{% set percent = 100 %}{% endif %}
+            {% if percent < 0 %}{% set percent = 0 %}{% endif %}
+            width: {{ percent }}%;
+            animation:
+                progress-fill 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) both,
+                shimmer 2.5s linear 1.2s infinite;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 3rem;
+        }
+
+        .contact { border-top: 1px solid #f1f5f9; padding-top: 2.5rem; }
+        .contact a { color: var(--primary); text-decoration: none; font-weight: 700; }
+        .ms-footer { margin-top: 3.5rem; font-size: 0.65rem; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+    <div class="maintenance-card">
+        <div class="logo-container">
+            {# viewBox muss exakt so bleiben, damit die Pfade stimmen #}
+            <svg version="1.0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1750.000000 465.000000" preserveAspectRatio="xMidYMid meet">
+                {# Keinerlei 'fill' Attribute im SVG, das macht jetzt nur noch das CSS #}
+                <g transform="translate(0.000000,465.000000) scale(0.100000,-0.100000)">
+                    {# DER RAHMEN (Der Pfad, der mit M863 anfängt) #}
+                    <path d="M863 4540 c-69 -41 -63 139 -61 -2145 l3 -2067 37 -34 38 -34 7871 0 c7268 0 7873 1 7899 16 15 9 35 29 44 44 15 26 16 199 16 2085 0 2272 5 2094 -63 2135 -32 20 -114 20 -7892 20 -7778 0 -7860 0 -7892 -20z m15760 -32 c12 -6 27 -18 34 -27 10 -12 12 -472 13 -2074 l0 -2058 -25 -24 -24 -25 -7866 0 -7866 0 -24 26 -25 27 0 2054 0 2055 29 29 29 29 7852 0 c5950 0 7857 -3 7873 -12z"/>
+                    {# AB HIER ALLE ANDEREN PFADE REINKOPIEREN #}
+                    <path d="M1000 4125 l0 -265 5283 -2 5282 -3 12 -45 c6 -25 12 -45 13 -45 1 0 8 -34 16 -75 8 -41 16 -86 19 -100 3 -14 9 -56 15 -95 6 -38 15 -79 20 -90 5 -11 14 -58 20 -103 6 -46 15 -94 19 -105 5 -12 12 -47 16 -77 3 -30 11 -73 17 -95 6 -22 16 -74 23 -115 25 -144 81 -443 90 -480 3 -14 12 -59 20 -100 7 -41 23 -124 35 -185 11 -60 27 -144 35 -185 8 -41 21 -110 30 -153 8 -43 15 -95 15 -116 0 -20 4 -41 9 -46 8 -9 52 -220 71 -340 4 -27 26 -140 48 -250 22 -110 54 -276 72 -370 17 -93 35 -177 39 -185 7 -13 65 -15 415 -18 l406 -2 10 24 c5 13 18 71 29 128 11 56 39 193 62 303 23 110 47 229 54 265 7 36 20 101 29 144 9 44 17 97 18 118 1 21 5 41 9 43 4 3 15 37 25 77 l18 73 18 -80 c11 -44 22 -99 25 -122 3 -24 9 -43 12 -43 4 0 13 -39 20 -87 7 -49 16 -92 20 -98 3 -5 13 -50 23 -100 30 -161 39 -200 48 -220 5 -11 14 -59 21 -107 7 -49 15 -88 19 -88 3 0 12 -43 19 -95 8 -52 17 -95 22 -95 5 0 9 -9 9 -20 0 -20 5 -20 406 -18 l407 3 13 55 c7 30 34 168 59 305 25 138 52 282 60 320 8 39 26 135 40 215 15 80 36 192 47 250 32 172 58 311 69 375 5 33 16 92 24 130 8 39 24 122 35 185 33 183 60 328 80 430 10 52 28 149 40 215 33 179 89 473 101 530 5 28 14 78 19 113 5 35 16 91 24 125 9 34 17 76 18 92 l3 30 753 3 752 2 0 265 0 265 -1053 0 -1054 0 -21 -117 c-12 -65 -38 -197 -57 -293 -19 -96 -44 -222 -54 -280 -26 -138 -59 -310 -65 -335 -3 -11 -24 -117 -46 -235 -89 -462 -121 -627 -131 -670 -6 -25 -17 -79 -24 -120 -26 -147 -53 -285 -59 -300 -3 -8 -10 -44 -16 -80 -5 -36 -16 -92 -23 -125 l-14 -60 -15 55 c-9 30 -24 89 -33 130 -16 71 -54 238 -75 325 -5 22 -21 92 -35 155 -14 63 -30 129 -35 145 -5 17 -16 66 -25 109 -9 44 -23 97 -32 118 l-15 38 -359 0 -359 0 -5 -27 c-3 -16 -10 -44 -15 -63 -4 -19 -11 -55 -15 -80 -3 -25 -15 -94 -26 -155 -51 -286 -62 -347 -79 -445 -10 -58 -26 -143 -34 -190 -8 -47 -17 -96 -18 -109 -4 -33 -28 -40 -28 -8 0 13 -7 64 -16 113 -8 49 -22 130 -30 179 -8 50 -24 144 -34 210 -11 66 -25 149 -30 185 -19 121 -51 305 -61 355 -11 56 -34 203 -54 341 -7 49 -15 100 -19 111 -4 12 -13 66 -21 120 -15 108 -48 312 -95 588 -17 99 -37 223 -45 275 -8 52 -17 105 -20 118 l-5 22 -5625 0 -5625 0 0 -265z"/>
+                    {# ... UND SO WEITER ... #}
+                </g>
+            </svg>
+        </div>
+
+        <h1>Systemupgrade & Redesign</h1>
+        <p>Wir arbeiten an der neuen Seite für Weber Tiefbau.</p>
+
+        <div class="progress-container">
+            <div class="progress-bar"></div>
+        </div>
+        <div class="progress-meta">
+            <span>Projektstatus</span>
+            <span>{{ percent }}%</span>
+        </div>
+
+        <div class="contact">
+            E-Mail: <a href="mailto:info@weber-tiefbau.de">info@weber-tiefbau.de</a>
+        </div>
+
+        <div class="ms-footer">Design & Realisierung: MSTUDiO</div>
+    </div>
+</body>
+</html>

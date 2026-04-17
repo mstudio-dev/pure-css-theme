@@ -1,0 +1,429 @@
+/* RTE — Fließtext-Absätze */
+.rte p {
+    max-width: 65ch;
+    line-height: 1.6;
+}
+
+/* LEAD — Einleitungstext (Klasse am Element-Wrapper im Backend) */
+.lead .rte p,
+.lead .rte ul {
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    font-weight: 500;
+    line-height: 1.7;
+    max-width: 70ch;
+}
+
+/* BLOCKQUOTE */
+blockquote {
+    margin: 2rem 0;
+    padding: 1.25rem 1.5rem;
+    border-left: 5px solid var(--primary);
+    background: var(--bg);
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--text);
+    position: relative;
+}
+
+blockquote::before {
+    content: "\201C";
+    position: absolute;
+    top: -0.25rem;
+    left: 0.75rem;
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--primary);
+    opacity: 0.2;
+    font-style: normal;
+    pointer-events: none;
+}
+
+blockquote cite {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    font-style: normal;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+blockquote cite::before {
+    content: "— ";
+}
+
+/* Globale Listen im Inhaltsbereich — ce_text.html.twig */
+main .rte ul {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+}
+
+main .rte ul li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+}
+
+main .rte ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(0.7em - 4px);
+    width: 8px;
+    height: 8px;
+    background-color: var(--dark);
+    border-radius: 50%;
+}
+
+main .mod_article.highlight .rte ul li::before {
+    background-color: var(--white);
+}
+
+/* TEXT + BILD LAYOUT (Grundcontainer) */
+.content-text.media {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile-First: Alles untereinander */
+    gap: 2rem;
+    margin-bottom: 4rem;
+    align-items: start;
+}
+
+/* Ab Tablet-Breite (z.B. 768px) nebeneinander */
+@media (min-width: 48rem) {
+    .content-text.media {
+        grid-template-columns: 1fr 1fr; /* Zwei gleich große Spalten */
+    }
+
+    /* Headline nimmt immer die volle Breite ein */
+    .content-text.media h2 {
+        grid-column: 1 / -1;
+        margin-top: 0;
+    }
+
+    /* Bild rechts (Standard) */
+    .content-text.media--right figure {
+        grid-column: 2;
+        grid-row: 2;
+    }
+    .content-text.media--right .rte {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    /* Bild links */
+    .content-text.media--left figure {
+        grid-column: 1;
+        grid-row: 2;
+    }
+    .content-text.media--left .rte {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    /* Bild über Text – bleibt immer einspaltiger Stack */
+    .content-text.media--above {
+        grid-template-columns: 1fr;
+    }
+    .content-text.media--above figure,
+    .content-text.media--above .rte {
+        grid-column: 1;
+    }
+}
+
+/* Utility: Bild auf volle Wrapper-Breite zwingen */
+.img-100 img {
+    width: 100%;
+}
+
+/* Gemeinsame figure-Basis für content-image und content-text */
+.content-image figure,
+.content-text figure {
+    margin: 0;
+    position: relative;
+    display: block;
+    width: 100%;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+}
+
+.content-image figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.content-text figure img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.content-image figure > picture,
+.content-image figure > a > picture {
+    display: block;
+}
+
+.content-image figure > a {
+    display: block;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+}
+
+.content-image figure > a img {
+    transition: transform 0.4s ease, opacity 0.3s ease;
+}
+
+.content-image figure > a::after {
+    content: '+';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--white);
+    background: rgba(5, 15, 45, 0.45);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.content-image figure > a:hover::after {
+    opacity: 1;
+}
+
+.content-image figure > a:hover img {
+    transform: scale(1.05);
+}
+
+.content-image figcaption,
+.content-text figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.82rem;
+    color: var(--white);
+    background: oklch(0% 0 none / 0.5);
+}
+
+/* Ausnahme: Galerie oder .noeffekt — kein Schatten */
+.content-gallery .content-image figure,
+.content-image.noeffekt figure,
+.content-text.noeffekt figure {
+    box-shadow: none;
+}
+
+
+/* ============================================================
+   UTILITY: .card — Card-Design für content-text
+   Verwendung: CSS-Klasse "card" am Inhaltselement setzen.
+   Kompatibel mit: media--above | media--left | media--right
+   ============================================================ */
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+}
+
+/* Standard: weißer Hintergrund, dunkle Schrift */
+.card,
+.card h1, .card h2, .card h3, .card h4,
+.card p, .card dt, .card dd, .card li {
+    color: var(--text);
+}
+
+/* In highlight-Section: primary Hintergrund, weiße Schrift */
+.mod_article.highlight .card {
+    background: var(--primary);
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.mod_article.highlight .card,
+.mod_article.highlight .card h1,
+.mod_article.highlight .card h2,
+.mod_article.highlight .card h3,
+.mod_article.highlight .card h4,
+.mod_article.highlight .card p,
+.mod_article.highlight .card dt,
+.mod_article.highlight .card dd,
+.mod_article.highlight .card li {
+    color: var(--white);
+}
+
+/* Gleiche Höhe im Grid */
+.mod_article[class*="col-"] .card {
+    align-self: stretch;
+    margin-bottom: 0;
+}
+
+.content-text.card {
+    gap: 0;
+    padding: 0;             /* Padding übernimmt .rte und figure */
+}
+
+/* Text-Bereich: Innenabstand */
+.content-text.card .rte {
+    padding: 1.5rem;
+}
+
+/* Bild füllt seinen Grid-Bereich komplett; card hat eigenen shadow + overflow:hidden */
+.content-text.card figure {
+    width: 100%;
+    height: 100%;
+    box-shadow: none;
+}
+
+.content-text.card figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* ============================================================
+   UTILITY: .jumbotron — Card-Design für Inhaltselement-Gruppen
+   Verwendung: CSS-Klasse "jumbotron" am Inhaltselement-Wrapper setzen.
+   ============================================================ */
+
+.jumbotron {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    align-self: start;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+}
+
+
+/* ============================================================
+   KONTAKT-ICONS — .address / .phone / .email
+   ============================================================ */
+
+.address.content-text .rte,
+.phone.content-text .rte,
+.fax.content-text .rte,
+.email.content-text .rte {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.address.content-text .rte {
+    align-items: flex-start;
+}
+
+.address.content-text .rte::before {
+    margin-top: 0.6rem;
+}
+
+.address.content-text .rte p,
+.phone.content-text .rte p,
+.fax.content-text .rte p,
+.email.content-text .rte p {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.address.content-text .rte::before,
+.phone.content-text .rte::before,
+.fax.content-text .rte::before,
+.email.content-text .rte::before {
+    content: '';
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    background-color: var(--primary);
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+}
+
+.address.content-text .rte::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");
+}
+
+.phone.content-text .rte::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.4 2 2 0 0 1 3.6 2.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.97-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.4 2 2 0 0 1 3.6 2.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.97-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z'/%3E%3C/svg%3E");
+}
+
+.email.content-text .rte::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='16' x='2' y='4' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='16' x='2' y='4' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E");
+}
+
+.fax.content-text .rte::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 6 2 18 2 18 9'/%3E%3Cpath d='M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2'/%3E%3Crect width='12' height='8' x='6' y='14'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 6 2 18 2 18 9'/%3E%3Cpath d='M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2'/%3E%3Crect width='12' height='8' x='6' y='14'/%3E%3C/svg%3E");
+}
+
+
+/* ============================================================
+   CONTENT-DESCRIPTION-LIST — Öffnungszeiten / Key-Value-Listen
+   ============================================================ */
+
+.content-description-list dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+}
+
+.content-description-list dt,
+.content-description-list dd {
+    padding: 0.75rem 0;
+    margin: 0;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.4;
+}
+
+.content-description-list dt {
+    font-weight: 600;
+    color: var(--dark);
+    padding-right: 1rem;
+}
+
+.content-description-list dd {
+    color: var(--text);
+    text-align: right;
+}
+
+/* Letztes Paar: kein unterer Rand */
+.content-description-list dl > dt:last-of-type,
+.content-description-list dl > dd:last-of-type {
+    border-bottom: none;
+}
+
+/* Geschlossen-Einträge dezent darstellen */
+.content-description-list dd:has(+ dt),
+.content-description-list dt ~ dd {
+    /* Basisstil bereits oben definiert */
+}
+
+.content-description-list dd[style*="geschlossen"],
+.content-description-list dd {
+    /* Wenn der Text "geschlossen" enthält — visuell dezenter */
+}
+
+/* Kompakte Variante innerhalb von .lead */
+.lead.content-description-list dl {
+    max-width: 420px;
+}

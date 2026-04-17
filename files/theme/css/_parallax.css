@@ -1,0 +1,63 @@
+/* PARALLAX-ARTIKEL — automatisch aktiv wenn parallaxSRC gesetzt */
+
+.mod_article:has(.parallax-bg-image),
+.mod_article.parallax {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+/* Hintergrundbild-Div — ragt oben/unten über den Artikel hinaus für Parallax-Spielraum */
+.parallax-bg-image {
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    left: 0;
+    right: 0;
+    height: auto;
+    background-size: cover;
+    background-position: center 50%;
+    z-index: 0;
+    will-change: transform;
+}
+
+/* Bleed: noch mehr Überlappung für stärkeren Effekt */
+.parallax-bg-image.parallax-bleed {
+    top: -30%;
+    bottom: -30%;
+}
+
+.mod_article:has(.parallax-bg-image) .parallax-overlay,
+.mod_article.parallax .parallax-overlay {
+    position: absolute;
+    inset: 0;
+    background: oklch(40% 0.214 264deg / 0.55);
+    z-index: 1;
+}
+
+.mod_article:has(.parallax-bg-image) .inside,
+.mod_article.parallax .inside {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+/* Textfarben im Parallax-Kontext */
+.mod_article:has(.parallax-bg-image),
+.mod_article:has(.parallax-bg-image) h2,
+.mod_article:has(.parallax-bg-image) h3,
+.mod_article:has(.parallax-bg-image) p,
+.mod_article.parallax,
+.mod_article.parallax h2,
+.mod_article.parallax h3,
+.mod_article.parallax p {
+    color: var(--white);
+}
+
+.mod_article:has(.parallax-bg-image) h2::after,
+.mod_article:has(.parallax-bg-image) h3::after,
+.mod_article.parallax h2::after,
+.mod_article.parallax h3::after {
+    background-color: orange;
+}

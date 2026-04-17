@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor">
+  <!-- Marker-Pin mit Loch -->
+  <path fill-rule="evenodd" d="
+    M32 4
+    C20 4 12 13 12 23
+    C12 36 32 60 32 60
+    C32 60 52 36 52 23
+    C52 13 44 4 32 4 Z
+    M32 30 C28 30 24 27 24 23 C24 19 28 16 32 16 C36 16 40 19 40 23 C40 27 36 30 32 30 Z
+  "/>
+</svg>

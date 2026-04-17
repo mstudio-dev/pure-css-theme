@@ -1,0 +1,62 @@
+.btn.content-hyperlink {
+    margin: 1.5rem 0;
+}
+
+.btn.content-hyperlink a {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--white);
+    /* Shutter-Effekt via background-position */
+    background: linear-gradient(to right, orange 50%, var(--primary) 50%);
+    background-size: 201% 100%;
+    background-position: right;
+    box-shadow: 0 4px 14px oklch(40% 0.214 264deg / 0.35);
+    transition: background-position 0.3s ease-out, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn.content-hyperlink a::after {
+    content: "\279C"; /* ➜ */
+    font-size: 1.1em;
+    display: inline-block;
+    margin-left: 0.6rem;
+    position: relative;
+    top: -0.1em;
+    transition: transform 0.3s ease;
+}
+
+.btn.content-hyperlink a:hover {
+    background-position: left;
+    color: var(--dark);
+    box-shadow: 0 6px 20px oklch(78.5% 0.167 73.7 / 0.4);
+}
+
+.btn.content-hyperlink a:hover::after {
+    transform: translateX(5px);
+}
+
+/* In .highlight (blauer Hintergrund): weißer Button */
+.mod_article.highlight .btn.content-hyperlink a {
+    background: linear-gradient(to right, orange 50%, var(--white) 50%);
+    background-size: 201% 100%;
+    background-position: right;
+    color: var(--primary);
+}
+
+.mod_article.highlight .btn.content-hyperlink a {
+    box-shadow: none;
+}
+
+.mod_article.highlight .btn.content-hyperlink a:hover {
+    background-position: left;
+    color: var(--dark);
+    box-shadow: none;
+}
+
+.btn.content-hyperlink.center {
+    text-align: center;
+}

@@ -1,0 +1,19 @@
+{# templates/mod_article_parallax.html.twig #}
+{% extends '@Contao/mod_article.html.twig' %}
+
+{% block content %}
+
+    {% if parallaxBgUrl is defined and parallaxBgUrl %}
+        <div class="parallax-bg-image{% if parallaxBleed is defined and parallaxBleed %} parallax-bleed{% endif %}"
+             style="background-image: url('{{ parallaxBgUrl }}')"
+             {% if parallaxImgWidth is defined and parallaxImgWidth %}data-img-width="{{ parallaxImgWidth }}" data-img-height="{{ parallaxImgHeight }}"{% endif %}
+             aria-hidden="true"></div>
+    {% endif %}
+
+    <div class="parallax-overlay" aria-hidden="true"></div>
+
+    <div class="inside">
+        {{ elements|join|raw }}
+    </div>
+
+{% endblock %}

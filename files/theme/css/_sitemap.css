@@ -1,0 +1,102 @@
+/* SITEMAP */
+
+.mod_sitemap {
+    max-width: 600px;
+}
+
+.mod_sitemap ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.mod_sitemap ul.level_1 {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.mod_sitemap ul.level_1 > li > a,
+.mod_sitemap ul.level_1 > li > strong {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dark);
+    text-decoration: none;
+    border-radius: var(--radius);
+    background: oklch(96% 0 none);
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.mod_sitemap ul.level_1 > li > a::before,
+.mod_sitemap ul.level_1 > li > strong::before {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    flex-shrink: 0;
+}
+
+.mod_sitemap ul.level_1 > li > a:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.mod_sitemap ul.level_1 > li > a:hover::before {
+    background: var(--white);
+}
+
+.mod_sitemap ul.level_1 > li > strong {
+    background: var(--primary);
+    color: var(--white);
+    cursor: default;
+}
+
+.mod_sitemap ul.level_1 > li > strong::before {
+    background: orange;
+}
+
+/* level_2 */
+.mod_sitemap ul.level_2 {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-top: 0.25rem;
+    padding-left: 1.5rem;
+    border-left: 3px solid var(--primary);
+    margin-left: 1.5rem;
+}
+
+.mod_sitemap ul.level_2 > li > a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--dark);
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.mod_sitemap ul.level_2 > li > a::before {
+    content: '';
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--primary);
+    opacity: 0.5;
+    flex-shrink: 0;
+}
+
+.mod_sitemap ul.level_2 > li > a:hover {
+    background: oklch(94% 0.02 264deg);
+    color: var(--primary);
+}

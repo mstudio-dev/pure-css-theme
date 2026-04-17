@@ -1,0 +1,58 @@
+{# templates/page/layout.html.twig #}
+{% extends "@Contao/page/layout.html.twig" %}
+
+{# Assets einbinden #}
+{% block end_of_head %}
+    {{ parent() }}
+<link rel="icon" type="image/png" href="/files/weber-tiefbau/Favicons/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/files/weber-tiefbau/Favicons/favicon.svg" />
+    <link rel="shortcut icon" href="/files/weber-tiefbau/Favicons/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/files/weber-tiefbau/Favicons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Weber Tiefbau" />
+    <link rel="manifest" href="/files/weber-tiefbau/Favicons/site.webmanifest" />
+    <link rel="stylesheet" href="{{ asset('files/theme/css/main.css') }}">
+    <link rel="stylesheet" href="{{ asset('bundles/contaoglightbox/css/glightbox.min.css') }}">
+{% endblock %}
+
+{% block end_of_body %}
+    {{ parent() }}
+    <script src="{{ asset('files/theme/js/scripts.js') }}"></script>
+    <script src="{{ asset('bundles/contaoglightbox/js/glightbox.min.js') }}"></script>
+    <script>
+    (function(){
+        document.querySelectorAll('a[data-lightbox]').forEach(function(el){
+            el.setAttribute('data-gallery', el.dataset.lightbox || Math.random().toString(36).substring(7));
+        });
+        GLightbox({ selector: 'a[data-lightbox]' });
+    })();
+    </script>
+{% endblock %}
+
+{# Das angepasste Layout mit .inside #}
+{% block body_content %}
+    {% slot header %}
+        <header>
+            <div class="inside">
+                {{ slot() }}
+            </div>
+        </header>
+    {% endslot %}
+
+    {% slot hero %}    
+        {{ slot() }}
+    {% endslot %}
+
+    {% slot main %}
+        <main>
+            {{ slot() }}
+        </main>
+    {% endslot %}
+
+    {% slot footer %}
+        <footer>
+            <div class="inside">
+                {{ slot() }}
+            </div>
+        </footer>
+    {% endslot %}
+{% endblock %}

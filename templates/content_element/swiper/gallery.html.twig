@@ -1,0 +1,33 @@
+{% extends "@Contao/content_element/swiper.html.twig" %}
+
+{% block init_options %}
+    pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+    },
+    navigation: {
+        prevEl: '.swiper-button-prev',
+        nextEl: '.swiper-button-next',
+    },
+    breakpoints: {
+        0: { 
+            slidesPerView: 2,
+            spaceBetween: 10 
+        },
+        480: { 
+            slidesPerView: 3,
+            spaceBetween: 15 
+        },
+        768: { 
+            slidesPerView: 5,
+            spaceBetween: 20 
+        },
+        1024: { 
+            slidesPerView: 8,
+            spaceBetween: 30 
+        }
+    },
+    {# Optional: zentriert die Slides, wenn es weniger als 8 sind #}
+    centeredSlides: false,{# Put custom options here #}
+{% endblock %}
+

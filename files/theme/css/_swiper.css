@@ -1,0 +1,109 @@
+/* SWIPER CAROUSEL — content_element/swiper/gallery.html.twig */
+
+/* 1. Container & Wrapper */
+.swiper {
+    padding: 40px 0 60px 0 !important; /* Platz für Schatten und Pagination unten */
+    width: 100% !important;
+}
+
+.swiper-slide {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    transition: transform 0.3s ease !important;
+}
+
+/* Bilder-Handling */
+.swiper-slide img {
+    max-width: 100% !important;
+    height: auto !important;
+    border-radius: 4px !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* 2. Navigation Pfeile */
+.swiper-button-next,
+.swiper-button-prev {
+    width: 38px !important;
+    height: 38px !important;
+    background: #ffffff !important;
+    color: var(--primary) !important;
+    border-radius: 50% !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15) !important;
+    transition: all 0.2s ease-in-out !important;
+    top: 45% !important;
+}
+
+/* Das Icon im Button kontrollieren */
+.swiper-button-next .swiper-navigation-icon,
+.swiper-button-prev .swiper-navigation-icon {
+    width: 12px !important;
+    height: 12px !important;
+    display: block !important;
+}
+
+/* Hover-Effekt der Buttons */
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+    background: var(--primary) !important;
+    color: var(--white) !important;
+    transform: scale(1.1) !important;
+}
+
+/* Position der Pfeile (leicht eingerückt vom Rand) */
+.swiper-button-prev { left: 20px !important; }
+.swiper-button-next { right: 20px !important; }
+
+/* 3. Pagination (Dots) */
+.swiper-pagination-bullets.swiper-pagination-horizontal {
+    bottom: 20px !important;
+}
+
+.swiper-pagination-bullet {
+    background: #000 !important;
+    opacity: 0.2 !important;
+    transition: all 0.3s ease !important;
+}
+
+.swiper-pagination-bullet-active {
+    background: var(--primary) !important;
+    opacity: 1 !important;
+    width: 18px !important;
+    border-radius: 4px !important;
+}
+
+/* Helle Bullets + Bildschatten innerhalb von Parallax-Artikeln */
+.mod_article.parallax {
+    --swiper-pagination-bullet-inactive-color: var(--white);
+    --swiper-pagination-bullet-inactive-opacity: 0.5;
+    --swiper-pagination-color: var(--white);
+    --swiper-theme-color: var(--white);
+}
+
+.mod_article.parallax .swiper-pagination-bullet {
+    background: var(--white) !important;
+    opacity: 0.5 !important;
+}
+
+.mod_article.parallax .swiper-pagination-bullet-active {
+    background: var(--white) !important;
+    opacity: 1 !important;
+}
+
+.mod_article.parallax .swiper-slide figure,
+.mod_article.parallax .content-gallery figure {
+    box-shadow: 0 2px 8px oklch(0% 0 none / 0.25) !important;
+}
+
+/* 4. Spezial: Swiper in Fullwidth-Artikeln */
+.swiper-backface-hidden .swiper-slide {
+    backface-visibility: hidden !important;
+}
+
+/* 5. Responsive Anpassungen */
+@media (max-width: 768px) {
+    .swiper-button-next,
+    .swiper-button-prev {
+        display: none !important;
+    }
+}

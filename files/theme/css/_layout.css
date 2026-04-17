@@ -1,0 +1,187 @@
+header {
+    width: 100%;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: fixed;
+    top: 0;
+    z-index: 100;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    header {
+        background: oklch(100% 0 none / 0.85);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        border-bottom-color: oklch(100% 0 none / 0.2);
+    }
+}
+
+header.scrolled {
+    background: var(--primary);
+    border-bottom-color: transparent;
+}
+
+header .inside,
+footer .inside {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+header .inside {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 100px;
+    transition: min-height 0.3s ease;
+}
+
+header.scrolled .inside {
+    min-height: 60px;
+}
+
+main {
+    flex: 1;
+    /* Padding entfernt, damit Artikel (Sections) volle Kontrolle haben */
+}
+
+main .mod_article {
+    padding: 3rem 0;
+}
+
+/* Spezialfall: Wenn zwei Artikel mit gleicher Hintergrundfarbe aufeinanderfolgen,
+   kann man das Padding halbieren, um den Abstand nicht zu verdoppeln. */
+main .mod_article.no-padding-top {
+    padding-top: 0;
+}
+
+main .mod_article.no-padding-bottom {
+    padding-bottom: 0;
+}
+
+/* Kompakte Sektionen (z.B. für eine schmale CTA-Bar) */
+main .mod_article.compact {
+    padding: 2rem 0;
+}
+
+/* Artikel mit Hintergrund (Klasse einfach im Backend vergeben) */
+main .mod_article.light {
+    background-color: oklch(88% 0 none);
+    position: relative;
+    overflow: hidden;
+}
+
+main .mod_article.light::before {
+    content: '';
+    position: absolute;
+    right: -4%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38%;
+    aspect-ratio: 1750 / 465;
+    background-image: url('../icons/w-logo-open.svg');
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: 0.07;
+    pointer-events: none;
+    z-index: 0;
+}
+
+main .mod_article.light > .inside {
+    position: relative;
+    z-index: 1;
+}
+
+main .mod_article.highlight {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+    color: var(--white);
+    border-bottom: 4px solid orange;
+}
+
+main .mod_article.highlight h1,
+main .mod_article.highlight h2,
+main .mod_article.highlight h3,
+main .mod_article.highlight p,
+main .mod_article.highlight dt,
+main .mod_article.highlight dd {
+    color: var(--white);
+}
+
+main .mod_article .inside {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+main .mod_article.tiny .inside {
+    max-width: var(--container-narrow);
+}
+
+h1 {
+    color: var(--dark);
+}
+
+main h2,
+main h3 {
+    position: relative;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+main h2::after,
+main h3::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary);
+    transition: width 0.3s ease;
+}
+
+main .mod_article.highlight h2::after,
+main .mod_article.highlight h3::after {
+    background-color: orange;
+}
+
+/* Optional: Ein kleiner Hover-Effekt, falls die Überschrift in einer Box liegt */
+.content-text:hover h3::after {
+    width: 100px;
+}
+
+/* Kein Zierbalken unter Accordion-Headern */
+main .content-accordion .handorgel__header {
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+main .content-accordion .handorgel__header::after {
+    display: none;
+}
+
+/* Kein Zierbalken unter Überschriften in Card-Elementen */
+main .card h2 {
+    padding-bottom: 0;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+main .card h2::after {
+    display: none;
+}
+
+/* h3 in Cards: Label-Stil */
+main .card h3 {
+    padding: 0;
+    margin-bottom: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+main .card h3::after {
+    display: none;
+}

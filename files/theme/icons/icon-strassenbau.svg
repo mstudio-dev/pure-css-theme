@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor">
+  <!-- Straße (Trapez) mit gestrichelter Mittellinie als Aussparungen -->
+  <path fill-rule="evenodd" d="
+    M22 4 L42 4 L60 58 L4 58 Z
+    M31 12 L33 12 L33.5 20 L30.5 20 Z
+    M30 26 L34 26 L35 36 L29 36 Z
+    M28.5 42 L35.5 42 L37 52 L27 52 Z
+  "/>
+  <!-- Kegel Körper mit Streifen als Aussparung -->
+  <path fill-rule="evenodd" d="
+    M10 42 L6 58 L18 58 Z
+    M8.5 52 L15 52 L15 55 L8 55 Z
+  "/>
+  <!-- Kegel Basis -->
+  <rect x="3" y="56" width="18" height="5" rx="2"/>
+</svg>

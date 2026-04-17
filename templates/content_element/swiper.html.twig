@@ -1,0 +1,16 @@
+{% extends "@Contao/content_element/swiper.html.twig" %}
+
+{% block init_options %}
+    pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+    },
+    navigation: {
+        prevEl: '.swiper-button-prev',
+        nextEl: '.swiper-button-next',
+    },
+    resizeObserver: true,
+    observer: true,
+    observeParents: true,
+    {# Put custom options here #}
+{% endblock %}

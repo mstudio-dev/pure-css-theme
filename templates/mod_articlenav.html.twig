@@ -1,0 +1,28 @@
+{# templates/mod_articlenav.html.twig #}
+{% extends '@Contao/mod_articlenav.html.twig' %}
+
+{% block content %}
+<nav class="articlenav-slideout" aria-label="Artikelnavigation">
+    {% if previous|default %}
+    <a href="{{ previous.href }}" class="articlenav-tab articlenav-tab--prev" title="{{ previous.title }}">
+        <span class="articlenav-tab__icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"/>
+            </svg>
+        </span>
+        <span class="articlenav-tab__label">{{ previous.link }}</span>
+    </a>
+    {% endif %}
+
+    {% if next|default %}
+    <a href="{{ next.href }}" class="articlenav-tab articlenav-tab--next" title="{{ next.title }}">
+        <span class="articlenav-tab__icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"/>
+            </svg>
+        </span>
+        <span class="articlenav-tab__label">{{ next.link }}</span>
+    </a>
+    {% endif %}
+</nav>
+{% endblock %}

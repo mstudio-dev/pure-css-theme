@@ -1,0 +1,20 @@
+{# templates/mod_article.html.twig #}
+{% extends '@Contao/mod_article.html.twig' %}
+
+{% set wrapperAttributes = wrapperAttributes|default(attrs()).set('data-title', headline|default('')) %}
+
+{% block content %}
+
+    {% if parallaxBgUrl is defined and parallaxBgUrl %}
+        <div class="parallax-bg-image{% if parallaxBleed is defined and parallaxBleed %} parallax-bleed{% endif %}"
+             style="background-image: url('{{ parallaxBgUrl }}')"
+             {% if parallaxImgWidth is defined and parallaxImgWidth %}data-img-width="{{ parallaxImgWidth }}" data-img-height="{{ parallaxImgHeight }}"{% endif %}
+             aria-hidden="true"></div>
+        <div class="parallax-overlay" aria-hidden="true"></div>
+    {% endif %}
+
+    <div class="inside">
+        {{ elements|join|raw }}
+    </div>
+
+{% endblock %}

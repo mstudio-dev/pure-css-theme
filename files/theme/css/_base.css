@@ -1,0 +1,62 @@
+@keyframes page-fadein {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+body {
+    animation: page-fadein 0.5s ease both;
+}
+* { box-sizing: border-box; }
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+figure {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    /* Flex-Layout für den Sticky-Footer Effekt ohne #wrapper */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+main a:hover {
+    text-decoration: none;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+}
+
+.invisible {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}

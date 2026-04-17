@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor">
+  <!-- Zielflagge (Schachbrettmuster) auf Mast -->
+  <!-- Mast -->
+  <rect x="10" y="6" width="6" height="52" rx="3"/>
+  <!-- Flaggenfeld: 4×2 Felder, abwechselnd schwarz/weiß via fill-rule -->
+  <path fill-rule="evenodd" d="
+    M16 8 L52 8 L52 30 L16 30 Z
+    M16 8 L25 8 L25 14 L16 14 Z
+    M25 14 L34 14 L34 8 L43 8 L43 14 L34 14 L34 8
+    M16 14 L25 14 L25 20 L16 20 Z
+    M34 14 L43 14 L43 20 L34 20 Z
+    M25 20 L34 20 L34 14 L43 14 L43 20 L52 20 L52 14 L43 14
+    M16 20 L25 20 L25 30 L16 30 Z
+    M34 20 L43 20 L43 30 L34 30 Z
+  "/>
+  <!-- Einfachere Variante: Schachbrett als 8 Rechtecke -->
+  <rect x="16" y="8"  width="9" height="7"/>
+  <rect x="34" y="8"  width="9" height="7"/>
+  <rect x="25" y="15" width="9" height="7"/>
+  <rect x="43" y="15" width="9" height="7"/>
+  <rect x="16" y="22" width="9" height="8"/>
+  <rect x="34" y="22" width="9" height="8"/>
+</svg>

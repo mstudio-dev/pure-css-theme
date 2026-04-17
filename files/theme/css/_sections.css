@@ -1,0 +1,226 @@
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.facts > div {
+  background: var(--primary);
+  color: var(--white);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border-bottom: 4px solid orange;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.facts > div:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.facts > div strong {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.facts > div span {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+
+.values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin: 3rem 0;
+}
+
+.value {
+  padding: 1.5rem;
+  border-left: 5px solid var(--primary);
+  background: #f7f7f7;
+  transition: transform 0.2s ease;
+}
+
+.value span {
+  display: block;
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.value small {
+  color: #555;
+}
+
+.value:hover {
+  transform: translateY(-4px);
+}
+
+
+.timeline {
+    position: relative;
+    padding: 2rem 0;
+}
+
+/* Vertikale Mittellinie (Desktop) */
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--border);
+    transform: translateX(-50%);
+}
+
+.timeline-card {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    padding-right: calc(50% + 2.5rem);
+    margin-bottom: 3rem;
+}
+
+.timeline-card--inverted {
+    justify-content: flex-start;
+    padding-right: 0;
+    padding-left: calc(50% + 2.5rem);
+}
+
+/* Punkt auf der Mittellinie */
+.timeline-card__dot {
+    position: absolute;
+    left: 50%;
+    top: 1.5rem;
+    width: 16px;
+    height: 16px;
+    background: var(--primary);
+    border: 3px solid white;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    box-shadow: 0 0 0 3px var(--primary);
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+/* Dot mit Icon: größer, weißer Hintergrund */
+.timeline-card__dot--icon {
+    width: 44px;
+    height: 44px;
+    background: white;
+    border: 2px solid var(--border);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.timeline-card__dot--icon img {
+    width: 24px;
+    height: 24px;
+    display: block;
+    filter: invert(21%) sepia(60%) saturate(1400%) hue-rotate(208deg) brightness(90%) contrast(95%);
+    transition: filter 0.2s;
+}
+
+.timeline-card:hover .timeline-card__dot {
+    background: orange;
+    box-shadow: 0 0 0 3px orange;
+}
+
+.timeline-card:hover .timeline-card__dot--icon {
+    background: white;
+    border-color: orange;
+    box-shadow: var(--shadow);
+}
+
+.timeline-card:hover .timeline-card__dot--icon img {
+    filter: invert(65%) sepia(80%) saturate(600%) hue-rotate(5deg) brightness(105%) contrast(100%);
+}
+
+.timeline-card__content {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.75rem;
+    max-width: 440px;
+    width: 100%;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.timeline-card:hover .timeline-card__content {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px -8px rgba(0,0,0,0.15);
+}
+
+.timeline-card__image {
+    margin-bottom: 1rem;
+    border-radius: calc(var(--radius) - 2px);
+    overflow: hidden;
+}
+
+.timeline-card__image figure {
+    margin: 0;
+}
+
+.timeline-card__image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.timeline-card__headline {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin: 0 0 0.75rem;
+}
+
+.timeline-card__headline::after {
+    display: none;
+}
+
+.timeline-card__text {
+    font-size: 0.95rem;
+    line-height: 1.65;
+}
+
+.timeline-card__text p:last-child {
+    margin-bottom: 0;
+}
+
+/* Mobile: einspaltig, Linie links */
+@media (max-width: 768px) {
+    .timeline::before {
+        left: 1.25rem;
+        transform: none;
+    }
+
+    .timeline-card,
+    .timeline-card--inverted {
+        justify-content: flex-start;
+        padding-right: 0;
+        padding-left: 3.5rem;
+    }
+
+    .timeline-card__dot {
+        left: 1.25rem;
+        transform: translateX(-50%);
+    }
+
+    .timeline-card__content {
+        max-width: 100%;
+    }
+}

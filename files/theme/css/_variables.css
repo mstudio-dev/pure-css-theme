@@ -1,0 +1,21 @@
+/* MSTUDiO - Pure-CSS-Theme
+   Theme: Contao 5 Twig | Neutral Classes
+*/
+
+:root {
+    --primary: oklch(55.98% 0.188 266.40);
+    --primary-hover: oklch(30% 0.174 264deg);
+    --dark: oklch(12% 0.072 264deg);
+    --text: oklch(21% 0.020 260deg);
+    --text-light: oklch(52% 0.020 260deg);
+    --bg: oklch(98% 0 none);
+    --white: oklch(100% 0 none);
+    --border: oklch(91% 0.014 255deg);
+    --container-width: 1200px;
+    --container-narrow: 760px;
+    --radius: 12px;
+    --shadow: 0 10px 25px -5px oklch(0% 0 none / 0.1);
+    /* Swiper Variablen überschreiben */
+    --swiper-theme-color: oklch(40% 0.214 264deg);
+    --swiper-navigation-size: 18px;
+}

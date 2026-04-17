@@ -1,0 +1,39 @@
+
+<section class="timeline-element {{ class }}" {{ cssID|raw }}>
+
+    {% if headline %}
+        <{{ headline.tag_name ?? 'h2' }}>{{ headline }}</{{ headline.tag_name ?? 'h2' }}>
+    {% endif %}
+
+    <div class="timeline">
+        {% for card in cards %}
+            <div class="timeline-card{% if card.inverted %} timeline-card--inverted{% endif %}">
+
+                <div class="timeline-card__dot{% if card.icon %} timeline-card__dot--icon{% endif %}">
+                    {% if card.icon %}
+                        {{ contao_figure(card.icon, null) }}
+                    {% endif %}
+                </div>
+
+                <div class="timeline-card__content">
+
+                    {% if card.image %}
+                        <div class="timeline-card__image">
+                            {{ contao_figure(card.image, 6) }}
+                        </div>
+                    {% endif %}
+
+                    {% if card.headline %}
+                        <h3 class="timeline-card__headline">{{ card.headline }}</h3>
+                    {% endif %}
+
+                    {% if card.text %}
+                        <div class="timeline-card__text">{{ card.text|raw }}</div>
+                    {% endif %}
+
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+</section>

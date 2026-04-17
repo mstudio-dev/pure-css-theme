@@ -1,0 +1,56 @@
+{# templates/content_element/gallery_swiper.html.twig — Gallery as Swiper slider #}
+{% extends '@Contao/content_element/_base.html.twig' %}
+{% use '@Contao/component/_figure.html.twig' %}
+{% use '@Contao/component/_stylesheet.html.twig' %}
+
+{% block content %}
+    {% set cols = items_per_row|default(4) %}
+    {% set cols_md = max([(cols / 2)|round(0, 'ceil'), 2]) %}
+    {% set cols_sm = max([(cols / 3)|round(0, 'ceil'), 2]) %}
+    {% set settings = {
+        loop: true,
+        autoplay: {delay: 3000, disableOnInteraction: false},
+        pagination: {el: '.swiper-pagination', clickable: true},
+        navigation: {prevEl: '.swiper-button-prev', nextEl: '.swiper-button-next'},
+        breakpoints: {
+            0:    {slidesPerView: 2,       spaceBetween: 10},
+            480:  {slidesPerView: cols_sm, spaceBetween: 15},
+            768:  {slidesPerView: cols_md, spaceBetween: 20},
+            1024: {slidesPerView: cols,    spaceBetween: 30}
+        }
+    } %}
+    <div class="swiper gallery-swiper" data-settings="{{ settings|json_encode }}">
+        <div class="swiper-wrapper">
+            {% for image in images %}
+                <div class="swiper-slide">
+                    {% with {figure: image} %}{{ block('figure_component') }}{% endwith %}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+{% endblock %}
+
+{% block script %}
+    {% add 'swiper_js' to body %}
+        <script src="{{ asset('js/swiper-bundle.min.js', 'contao-components/swiper') }}"></script>
+        <script>
+            (function() {
+                document.querySelectorAll('.gallery-swiper').forEach(function(el) {
+                    var opts = JSON.parse(el.getAttribute('data-settings') || '{}');
+                    new Swiper(el, opts);
+                });
+            })();
+        </script>
+    {% endadd %}
+{% endblock %}
+
+{% block style %}
+    {% add 'swiper_css' to stylesheets %}
+        {% with {file: asset('css/swiper-bundle.min.css', 'contao-components/swiper')} %}
+            {{ block('stylesheet_component') }}
+        {% endwith %}
+    {% endadd %}
+{% endblock %}
