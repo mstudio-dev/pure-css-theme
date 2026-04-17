@@ -5,16 +5,21 @@
 :root {
     --primary: oklch(55.98% 0.188 266.40);
     --primary-hover: oklch(30% 0.174 264deg);
+    --accent: oklch(78.5% 0.167 73.7);
     --dark: oklch(12% 0.072 264deg);
+    --black: oklch(0% 0 none);
     --text: oklch(21% 0.020 260deg);
     --text-light: oklch(52% 0.020 260deg);
     --bg: oklch(98% 0 none);
+    --bg-section: oklch(88% 0 none);
+    --bg-subtle: oklch(96% 0 none);
     --white: oklch(100% 0 none);
     --border: oklch(91% 0.014 255deg);
     --container-width: 1200px;
     --container-narrow: 760px;
     --radius: 12px;
     --shadow: 0 10px 25px -5px oklch(0% 0 none / 0.1);
+    --overlay-dark: rgba(5, 15, 45, 0.45);
     /* Swiper Variablen überschreiben */
     --swiper-theme-color: oklch(40% 0.214 264deg);
     --swiper-navigation-size: 18px;

@@ -41,7 +41,7 @@
 }
 
 .formbody label .mandatory {
-    color: orange;
+    color: var(--accent);
     margin-left: 2px;
 }
 
@@ -128,7 +128,7 @@ altcha-widget .altcha {
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--white);
-    background: linear-gradient(to right, orange 50%, var(--primary) 50%);
+    background: linear-gradient(to right, var(--accent) 50%, var(--primary) 50%);
     background-size: 200% 100%;
     background-position: right;
     border: none;

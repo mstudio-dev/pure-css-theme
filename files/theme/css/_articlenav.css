@@ -32,12 +32,12 @@
 .articlenav-tab.is-active,
 .articlenav-tab:focus-visible {
     max-width: 260px;
-    background: orange;
+    background: var(--accent);
     color: var(--dark);
 }
 
 .articlenav-tab:focus-visible {
-    outline: 3px solid orange;
+    outline: 3px solid var(--accent);
     outline-offset: 3px;
 }
 

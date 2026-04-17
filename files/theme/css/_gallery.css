@@ -55,7 +55,7 @@
     font-size: 2rem;
     font-weight: 300;
     color: var(--white);
-    background: rgba(5, 15, 45, 0.45);
+    background: var(--overlay-dark);
     opacity: 0;
     transition: opacity 0.3s ease;
 }

@@ -10,7 +10,7 @@
     overflow: visible !important;
     clip: auto !important;
     white-space: normal !important;
-    background: orange !important;
+    background: var(--accent) !important;
     color: var(--dark) !important;
     font-weight: 700 !important;
     font-size: 1rem !important;
@@ -63,12 +63,12 @@ a[data-toplink]::before {
 a[data-toplink]:hover,
 a[data-toplink]:focus-visible {
     max-width: 180px;
-    background: orange;
+    background: var(--accent);
     color: var(--dark);
 }
 
 a[data-toplink]:focus-visible {
-    outline: 3px solid orange;
+    outline: 3px solid var(--accent);
     outline-offset: 3px;
 }
 
@@ -185,16 +185,16 @@ header.scrolled .content-hyperlink img {
     }
 
     header.scrolled .nav-main li strong.active {
-        color: orange;
+        color: var(--accent);
     }
 
     header.scrolled .nav-main li a:hover {
-        color: orange;
+        color: var(--accent);
     }
 
     header.scrolled .nav-main li:not(.submenu) a::after,
     header.scrolled .nav-main li:not(.submenu) strong.active::after {
-        background-color: orange;
+        background-color: var(--accent);
     }
 }
 
@@ -242,7 +242,7 @@ header.scrolled .content-hyperlink img {
 
 .nav-main ul.level_2 li a:hover {
     color: var(--primary);
-    background: oklch(96% 0 none);
+    background: var(--bg-subtle);
 }
 
 /* Pfeil-Indikator am Parent-Link — ::after (nach dem Text) */
@@ -279,11 +279,11 @@ header.scrolled .content-hyperlink img {
     }
 
     header.scrolled .nav-main ul.level_2 li strong.active {
-        color: orange;
+        color: var(--accent);
     }
 
     header.scrolled .nav-main ul.level_2 li a:hover {
-        color: orange;
+        color: var(--accent);
         background: oklch(25% 0.05 264deg);
     }
 }

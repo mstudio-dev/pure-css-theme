@@ -27,7 +27,7 @@
     color: var(--dark);
     text-decoration: none;
     border-radius: var(--radius);
-    background: oklch(96% 0 none);
+    background: var(--bg-subtle);
     transition: background 0.2s ease, color 0.2s ease;
 }
 
@@ -58,7 +58,7 @@
 }
 
 .mod_sitemap ul.level_1 > li > strong::before {
-    background: orange;
+    background: var(--accent);
 }
 
 /* level_2 */

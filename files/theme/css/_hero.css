@@ -9,8 +9,8 @@
 .hero-element {
     position: relative;
     overflow: hidden;
-    background-color: #222;
-    color: #ffffff;
+    background-color: var(--dark);
+    color: var(--white);
 }
 
 .hero-image-wrapper {
@@ -18,7 +18,7 @@
     display: block;
     width: 100%;
     z-index: 1;
-    background-color: #000; /* Dunkler Untergrund für Tiefe */
+    background-color: var(--black); /* Dunkler Untergrund für Tiefe */
     background-attachment: fixed;
 }
 
@@ -56,7 +56,7 @@
     right: 0;
     transform: translateY(-50%);
     z-index: 3;
-    color: #ffffff;
+    color: var(--white);
     text-align: left;
     width: 100%;
     max-width: var(--container-width);
@@ -65,7 +65,7 @@
 }
 
 .hero-content h1 {
-    color: #ffffff;
+    color: var(--white);
     font-size: clamp(1.5rem, 4.5vw, 3.5rem);
     line-height: 1.15;
     margin-bottom: 0.5rem;

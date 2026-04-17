@@ -12,7 +12,7 @@
     text-transform: uppercase;
     color: var(--white);
     /* Shutter-Effekt via background-position */
-    background: linear-gradient(to right, orange 50%, var(--primary) 50%);
+    background: linear-gradient(to right, var(--accent) 50%, var(--primary) 50%);
     background-size: 201% 100%;
     background-position: right;
     box-shadow: 0 4px 14px oklch(40% 0.214 264deg / 0.35);
@@ -41,7 +41,7 @@
 
 /* In .highlight (blauer Hintergrund): weißer Button */
 .mod_article.highlight .btn.content-hyperlink a {
-    background: linear-gradient(to right, orange 50%, var(--white) 50%);
+    background: linear-gradient(to right, var(--accent) 50%, var(--white) 50%);
     background-size: 201% 100%;
     background-position: right;
     color: var(--primary);
